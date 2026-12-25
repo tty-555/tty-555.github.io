@@ -5,16 +5,25 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0510">
 <title>圣诞快乐</title>
-<style>html,body{margin:0;height:100%;background:#070409;overflow:hidden}</style>
+<style>
+html,body{margin:0;padding:0;height:100%;background:#070409;overflow:hidden}
+#f{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#070409}
+#tip{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#f8eff3;
+ font:14px/1.8 -apple-system,"PingFang SC",sans-serif;letter-spacing:.1em;text-align:center}
+</style>
 </head>
 <body>
+<div id="tip">正在打开…</div>
+<iframe id="f" allow="autoplay" style="visibility:hidden"></iframe>
 <script>
 (function(){
   var src='https://cdn.jsdelivr.net/gh/tty-555/winter-letter@main/index.html';
-  function fail(){document.body.innerHTML='<p style="color:#f8eff3;font:14px/1.8 -apple-system,sans-serif;padding:28px;text-align:center">页面加载失败，请刷新重试</p>';}
+  var f=document.getElementById('f'),tip=document.getElementById('tip');
+  function fail(){tip.textContent='页面加载失败，请刷新重试';}
   fetch(src,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){
-    if(t.indexOf('<html')<0)throw 0;
-    document.open();document.write(t);document.close();
+    if(t.indexOf('<canvas')<0)throw 0;
+    f.onload=function(){tip.style.display='none';f.style.visibility='visible';};
+    f.srcdoc=t;
   }).catch(fail);
 })();
 </script>
