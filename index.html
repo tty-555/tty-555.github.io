@@ -28,14 +28,14 @@ canvas{position:fixed;inset:0;display:block}
 .orb span{font-size:19px;color:rgba(252,236,244,.9)}
 @keyframes breathe{0%,100%{box-shadow:0 0 0 0 rgba(239,192,212,.1)}50%{box-shadow:0 0 34px 6px rgba(239,192,212,.13)}}
 .hint{margin-top:28px;font-size:12px;letter-spacing:.3em;text-indent:.3em;color:rgba(250,232,240,.42)}
-#txt{position:fixed;left:0;right:0;bottom:calc(4.5vh + env(safe-area-inset-bottom));padding:0 24px;text-align:center;z-index:10;pointer-events:none}
+#txt{position:fixed;left:0;right:0;bottom:calc(2.6vh + env(safe-area-inset-bottom));padding:0 24px;text-align:center;z-index:10;pointer-events:none}
 .to{font-size:12px;letter-spacing:.4em;text-indent:.4em;color:rgba(239,192,212,.72)}
 h1{font-family:"Songti SC","Noto Serif SC",serif;font-weight:400;font-size:clamp(30px,8.4vw,46px);
- letter-spacing:.16em;text-indent:.16em;color:#fdf0f5;margin:14px 0 20px;text-shadow:0 0 26px rgba(244,182,206,.32)}
-.lines p{font-size:clamp(13px,3.5vw,15px);line-height:2.15;color:rgba(246,232,240,.72);letter-spacing:.06em}
+ letter-spacing:.16em;text-indent:.16em;color:#fdf0f5;margin:10px 0 14px;text-shadow:0 0 26px rgba(244,182,206,.32)}
+.lines p{font-size:clamp(12px,3.3vw,14px);line-height:1.95;color:rgba(246,232,240,.72);letter-spacing:.06em}
 .lines p:last-child{color:rgba(248,236,243,.9)}
-.sig{margin-top:18px;font-family:"Songti SC",serif;font-size:12px;letter-spacing:.14em;color:rgba(239,192,212,.55)}
-.note{margin-top:15px;font-family:ui-monospace,Menlo,Consolas,"Courier New",monospace;font-size:10px;
+.sig{margin-top:12px;font-family:"Songti SC",serif;font-size:12px;letter-spacing:.14em;color:rgba(239,192,212,.55)}
+.note{margin-top:10px;font-family:ui-monospace,Menlo,Consolas,"Courier New",monospace;font-size:10px;
  line-height:1.95;letter-spacing:.02em;color:rgba(233,186,208,.30)}
 .rv{opacity:0;transform:translateY(12px);filter:blur(5px);transition:opacity 1.5s ease,transform 1.7s cubic-bezier(.2,.72,.2,1),filter 1.5s ease}
 .rv.on{opacity:1;transform:none;filter:blur(0)}
@@ -57,9 +57,12 @@ h1{font-family:"Songti SC","Noto Serif SC",serif;font-weight:400;font-size:clamp
   <div class="to rv" id="to">致 你</div>
   <h1 class="rv" id="h1">圣诞快乐</h1>
   <div class="lines">
-    <p class="rv" id="a">这棵树是临时起意，灯却是一颗一颗亮起来的。</p>
-    <p class="rv" id="b">想说的话绕了很多圈，最后只剩下一句——</p>
-    <p class="rv" id="c">愿你今年的冬天，比往年都暖一点。</p>
+    <p class="rv" id="t_a">这棵树是临时起意，灯却是一颗一颗亮起来的。</p>
+    <p class="rv" id="t_b">想说的话绕了很多圈，最后只剩下一句——</p>
+    <p class="rv" id="t_c">愿你今年的冬天，比往年都暖一点。</p>
+    <p class="rv" id="t_d">愿你很晚回家的那些夜里，路上都还留着灯。</p>
+    <p class="rv" id="t_e">也愿你偶尔难过的时候，想得起还有人在惦记你。</p>
+    <p class="rv" id="t_f">话不用多，这棵树替我在这儿站着就好。</p>
   </div>
   <div class="sig rv" id="s">—— 想陪你过冬的人</div>
   <div class="note rv" id="n">// 树是 canvas 一帧一帧画出来的，没用任何插件<br>// 音乐是 WebAudio 现场合成的，没加载音频文件</div>
@@ -225,7 +228,7 @@ function begin(){
  document.getElementById('intro').classList.add('off');
  document.getElementById('snd').classList.add('on');
  startAudio();
- var seq=[['to',3300],['h1',4300],['a',6100],['b',7250],['c',8400],['s',9900],['n',10800]];
+ var seq=[['to',3300],['h1',4300],['t_a',5600],['t_b',6600],['t_c',7600],['t_d',8600],['t_e',9600],['t_f',10600],['s',11400],['n',12200]];
  seq.forEach(function(it){setTimeout(function(){var el=document.getElementById(it[0]);if(el)el.classList.add('on')},it[1])});
 }
 document.getElementById('orb').addEventListener('click',begin);
@@ -237,7 +240,7 @@ document.getElementById('snd').addEventListener('click',function(e){
 layout();build();requestAnimationFrame(loop);
 var rt=null;
 addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){layout();build();
- if(started)['to','h1','a','b','c','s','n'].forEach(function(id){var el=document.getElementById(id);if(el)el.classList.add('on')});},260);});
+ if(started)['to','h1','t_a','t_b','t_c','t_d','t_e','t_f','s','n'].forEach(function(id){var el=document.getElementById(id);if(el)el.classList.add('on')});},260);});
 })();
 </script>
 </body>
